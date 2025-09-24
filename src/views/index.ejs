@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple To-Do List</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 To-Do List</h1>
+
+    <form class="add-task-form" action="/add" method="POST">
+      <input type="text" name="description" placeholder="Add a new task..." required>
+      <input type="date" name="dueDate" class="date-input">
+      <button type="submit">Add Task</button>
+    </form>
+
+    <ul class="task-list">
+      <% if (tasks.length > 0) { %>
+        <% tasks.forEach(task => { %>
+          <li class="task-item <%= task.completed ? 'completed' : '' %>">
+            
+            <div class="task-details">
+              <span class="task-description"><%= task.description %></span>
+              <% if (task.dueDate) { %>
+                <span class="due-date">
+                  Due: <%= new Date(task.dueDate).toLocaleDate-String() %>
+                </span>
+              <% } %>
+            </div>
+
+            <div class="task-actions">
+              <form action="/update/<%= task.id %>" method="POST">
+                <button type="submit" class="btn-update">✓</button>
+              </form>
+              
+              <form action="/delete/<%= task.id %>" method="POST">
+                <button type="submit" class="btn-delete">✗</button>
+              </form>
+            </div>
+            
+          </li>
+        <% }) %>
+      <% } else { %>
+        <p>You have no tasks yet. Add one!</p>
+      <% } %>
+    </ul>
+  </div>
+</body>
+</html>
